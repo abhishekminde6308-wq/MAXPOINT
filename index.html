@@ -26,19 +26,9 @@ font-family:Arial,sans-serif;
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-
-.container{
-max-width:1150px;
-margin:auto;
-padding:20px;
-}
-.brand{
-font-size:23px;
-font-weight:900;
-letter-spacing:2px;
-}
+.container{max-width:1150px;margin:auto;padding:20px}
+.brand{font-size:23px;font-weight:900;letter-spacing:2px}
 .brand span{color:#55baff}
-
 .card{
 background:linear-gradient(145deg,#14243a,#0f1a2b);
 border:1px solid var(--line);
@@ -54,10 +44,7 @@ background:linear-gradient(120deg,#36a9ff,#176be8);
 color:white;
 font-weight:bold;
 }
-.btn.secondary{
-background:#1a2b43;
-border:1px solid #2b4260;
-}
+.btn.secondary{background:#1a2b43;border:1px solid #2b4260}
 input,select{
 width:100%;
 padding:13px;
@@ -67,10 +54,7 @@ border-radius:10px;
 color:white;
 margin:8px 0 15px;
 }
-label{
-font-size:13px;
-color:#a9bdd5;
-}
+label{font-size:13px;color:#a9bdd5}
 h1{font-size:27px}
 .muted{color:var(--muted)}
 .small{font-size:12px}
@@ -79,7 +63,9 @@ display:flex;
 justify-content:space-between;
 align-items:center;
 padding:15px 0 25px;
+gap:10px;
 }
+.top-actions{display:flex;align-items:center;gap:10px}
 .pill{
 border:1px solid #29415f;
 border-radius:30px;
@@ -87,12 +73,17 @@ padding:8px 12px;
 color:#b8d9ff;
 font-size:12px;
 }
-.auth{
-max-width:450px;
-margin:45px auto;
+.admin-login-btn{
+background:#182b45;
+border:1px solid #328fe0;
+color:#8dccff;
+border-radius:10px;
+padding:10px 13px;
+font-weight:bold;
 }
+.auth{max-width:450px;margin:35px auto}
 .auth h1{margin-bottom:5px}
-.auth button{width:100%;margin-top:8px}
+.auth .btn{width:100%;margin-top:8px}
 .link{
 background:none;
 border:0;
@@ -104,9 +95,7 @@ display:grid;
 grid-template-columns:220px 1fr;
 gap:18px;
 }
-.sidebar{
-align-self:start;
-}
+.sidebar{align-self:start}
 .nav button{
 display:block;
 width:100%;
@@ -118,8 +107,7 @@ border-radius:10px;
 background:transparent;
 color:#9fb2ca;
 }
-.nav button.active,
-.nav button:hover{
+.nav button.active,.nav button:hover{
 background:#173354;
 color:white;
 border-color:#28517a;
@@ -130,26 +118,14 @@ border:1px solid #398de4;
 border-radius:19px;
 padding:25px;
 }
-.amount{
-font-size:38px;
-font-weight:900;
-margin:15px 0;
-}
+.amount{font-size:38px;font-weight:900;margin:15px 0}
 .grid{
 display:grid;
 grid-template-columns:repeat(3,1fr);
 gap:14px;
 }
-.stat strong{
-display:block;
-font-size:23px;
-margin-top:10px;
-}
-.quick{
-text-align:left;
-color:white;
-cursor:pointer;
-}
+.stat strong{display:block;font-size:23px;margin-top:10px}
+.quick{text-align:left;color:white;cursor:pointer}
 .notice{
 background:#102541;
 border:1px solid #28517a;
@@ -159,9 +135,7 @@ font-size:13px;
 line-height:1.6;
 color:#b7d8fa;
 }
-.table-wrap{
-overflow:auto;
-}
+.table-wrap{overflow:auto}
 table{
 width:100%;
 border-collapse:collapse;
@@ -174,11 +148,7 @@ text-align:left;
 font-size:12px;
 }
 th{color:#91a9c6}
-.empty{
-text-align:center;
-color:#8298b5;
-padding:25px;
-}
+.empty{text-align:center;color:#8298b5;padding:25px}
 .profile-line{
 display:flex;
 justify-content:space-between;
@@ -187,38 +157,27 @@ border-bottom:1px solid #243752;
 font-size:13px;
 }
 .admin-banner{
-background:#30234b;
+background:#173354;
+border:1px solid #28517a;
 padding:15px;
 border-radius:12px;
 margin-bottom:15px;
 font-size:13px;
 }
-.toast{
-position:fixed;
-bottom:20px;
-left:50%;
-transform:translateX(-50%);
-background:white;
-color:#091322;
-padding:13px 18px;
-border-radius:10px;
-font-size:13px;
-z-index:10;
+.admin-heading{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
 }
-
 @media(max-width:750px){
 .container{padding:12px}
 .layout{grid-template-columns:1fr}
-.nav{
-display:flex;
-overflow-x:auto;
-gap:5px;
-}
-.nav button{
-white-space:nowrap;
-width:auto;
-}
+.nav{display:flex;overflow-x:auto;gap:5px}
+.nav button{white-space:nowrap;width:auto}
 .grid{grid-template-columns:1fr 1fr}
+.top{flex-wrap:wrap}
+.top-actions{margin-left:auto}
 }
 </style>
 </head>
@@ -228,13 +187,18 @@ width:auto;
 
 <header class="top">
 <div class="brand">MAX<span>POINT</span></div>
-<div class="pill">● Secure Rewards Platform</div>
+
+<div class="top-actions">
+<div class="pill">● Secure Platform</div>
+<button class="admin-login-btn" onclick="openAdminLogin()">
+Admin Login
+</button>
+</div>
 </header>
 
-<!-- AUTHENTICATION -->
+<!-- USER AUTHENTICATION -->
 
 <section id="authView">
-
 <div class="card auth">
 
 <div id="loginForm">
@@ -242,14 +206,14 @@ width:auto;
 <p class="muted">Sign in to your MAXPOINT account.</p>
 
 <label>Mobile Number</label>
-<input id="loginMobile" type="tel"
-maxlength="10" placeholder="10-digit mobile number">
+<input id="loginMobile" type="tel" maxlength="10"
+placeholder="10-digit mobile number">
 
 <label>Password</label>
 <input id="loginPassword" type="password"
 placeholder="Enter password">
 
-<button class="btn" onclick="authNotice()">
+<button class="btn" onclick="userLogin()">
 Sign In Securely
 </button>
 
@@ -264,18 +228,18 @@ Forgot Password?
 
 <div id="registerForm" class="hidden">
 <h1>Create Account</h1>
-<p class="muted">Register using your mobile number.</p>
+<p class="muted">Register your MAXPOINT account.</p>
 
 <label>Mobile Number</label>
-<input id="regMobile" type="tel"
-maxlength="10" placeholder="10-digit mobile number">
+<input id="regMobile" type="tel" maxlength="10"
+placeholder="10-digit mobile number">
 
 <div class="notice">
-Telegram OTP verification will be completed through
-the MAXPOINT Telegram bot.
+Registration requires Telegram identity verification
+and OTP through the official MAXPOINT bot.
 </div>
 
-<button class="btn" onclick="authNotice()">
+<button class="btn" onclick="registerAccount()">
 Continue Registration
 </button>
 
@@ -288,10 +252,10 @@ Back to Login
 <h1>Reset Password</h1>
 
 <label>Registered Mobile Number</label>
-<input type="tel" maxlength="10"
+<input id="forgotMobile" type="tel" maxlength="10"
 placeholder="Mobile number">
 
-<button class="btn" onclick="authNotice()">
+<button class="btn" onclick="forgotPassword()">
 Continue to OTP
 </button>
 
@@ -303,10 +267,42 @@ Back to Login
 </div>
 </section>
 
+<!-- ADMIN LOGIN -->
+
+<section id="adminLoginView" class="hidden">
+<div class="card auth">
+
+<h1>Admin Login</h1>
+<p class="muted">MAXPOINT Administrator Access</p>
+
+<label>Admin ID</label>
+<input id="adminId" type="text"
+placeholder="Enter Admin ID">
+
+<label>Admin Password</label>
+<input id="adminPassword" type="password"
+placeholder="Enter Admin Password">
+
+<button class="btn" onclick="adminLogin()">
+Secure Admin Sign In
+</button>
+
+<button class="link" onclick="backToUserLogin()">
+← Back to User Login
+</button>
+
+<div class="notice">
+Administrator access is verified through the secure
+Cloudflare Worker backend. Backend connection is
+required before this login can be activated.
+</div>
+
+</div>
+</section>
+
 <!-- USER PANEL -->
 
 <section id="userView" class="hidden">
-
 <div class="layout">
 
 <aside class="card sidebar">
@@ -326,36 +322,29 @@ Back to Login
 
 <main>
 
-<!-- DASHBOARD -->
-
 <div id="dashboard" class="userPage">
-
 <h1>Dashboard</h1>
 <p class="muted">Your rewards at a glance.</p>
 
 <div class="balance">
 <div class="small">AVAILABLE BALANCE</div>
 <div class="amount">₹—</div>
-<div class="small">Wallet data will load after backend connection.</div>
+<div class="small">Wallet balance loads after secure login.</div>
 </div>
 
 <div class="grid" style="margin-top:15px">
-
 <div class="card stat">
 <span class="muted small">Daily Bonus</span>
 <strong>₹1–₹5</strong>
 </div>
-
 <div class="card stat">
 <span class="muted small">Lifafa Reward</span>
 <strong>₹10–₹35</strong>
 </div>
-
 <div class="card stat">
 <span class="muted small">Minimum Withdraw</span>
 <strong>₹65</strong>
 </div>
-
 </div>
 
 <div class="card quick" onclick="userPage('bonus')">
@@ -372,68 +361,37 @@ Back to Login
 💸 Withdraw Money
 <p class="muted small">Manage your payout.</p>
 </div>
-
-<div class="notice">
-Wallet and reward actions will activate after
-Cloudflare Worker and D1 connection.
 </div>
-
-</div>
-
-<!-- DAILY BONUS -->
 
 <div id="bonus" class="userPage hidden">
 <h1>Daily Bonus</h1>
-
 <div class="card">
 <div style="font-size:45px">🎁</div>
 <h2>Daily Reward</h2>
-<p class="muted">
-Receive a random reward between ₹1 and ₹5.
-</p>
-
+<p class="muted">Receive a random reward between ₹1 and ₹5.</p>
 <div class="pill">₹1 – ₹5</div>
-
 <br><br>
-<button class="btn" disabled>
-Claim Bonus — Backend Required
-</button>
+<button class="btn" onclick="backendRequired()">Claim Daily Bonus</button>
 </div>
 </div>
-
-<!-- LIFAFA -->
 
 <div id="lifafa" class="userPage hidden">
 <h1>MAXPOINT Lifafa</h1>
-
 <div class="card">
 <div style="font-size:45px">✉️</div>
 <h2>Open Your Lifafa</h2>
-
-<p class="muted">
-Available reward range: ₹10–₹35.
-</p>
-
+<p class="muted">Available reward range: ₹10–₹35.</p>
 <div class="notice">
-Required channel: @ABMloots
-
+Required channel: @ABMloots<br>
+Membership is verified server-side on every claim.
+</div>
 <br>
-Membership will be verified server-side
-on every claim attempt.
-</div>
-
-<br>
-<button class="btn" disabled>
-Claim Lifafa — Backend Required
-</button>
+<button class="btn" onclick="backendRequired()">Claim Lifafa</button>
 </div>
 </div>
-
-<!-- WITHDRAW -->
 
 <div id="withdraw" class="userPage hidden">
 <h1>Withdraw Funds</h1>
-
 <div class="card">
 
 <div class="grid">
@@ -441,7 +399,6 @@ Claim Lifafa — Backend Required
 <span class="muted small">Minimum</span>
 <strong>₹65</strong>
 </div>
-
 <div class="stat">
 <span class="muted small">Fee</span>
 <strong>₹1</strong>
@@ -463,7 +420,6 @@ Claim Lifafa — Backend Required
 <input placeholder="yourname@bank">
 
 <h3>Bank Details</h3>
-
 <label>Account Holder Name</label>
 <input placeholder="Account holder name">
 
@@ -479,22 +435,13 @@ Updating details replaces the previous details.
 </div>
 
 <br>
-<button class="btn" disabled>
-Save Details — Backend Required
-</button>
-
-<button class="btn secondary" disabled>
-Submit Withdrawal — Backend Required
-</button>
-
+<button class="btn" onclick="backendRequired()">Save Payout Details</button>
+<button class="btn secondary" onclick="backendRequired()">Submit Withdrawal</button>
 </div>
 </div>
-
-<!-- HISTORY -->
 
 <div id="history" class="userPage hidden">
 <h1>Transaction History</h1>
-
 <div class="card table-wrap">
 <table>
 <thead>
@@ -506,12 +453,9 @@ Submit Withdrawal — Backend Required
 <th>Status</th>
 </tr>
 </thead>
-
 <tbody>
 <tr>
-<td colspan="5" class="empty">
-Real transactions will appear after backend connection.
-</td>
+<td colspan="5" class="empty">No transaction data connected yet.</td>
 </tr>
 </tbody>
 </table>
@@ -519,17 +463,12 @@ Real transactions will appear after backend connection.
 
 <div class="card">
 <h2>Withdrawal History</h2>
-<div class="empty">
-No live withdrawal data connected.
+<div class="empty">Withdrawal history will appear here.</div>
 </div>
 </div>
-</div>
-
-<!-- PROFILE -->
 
 <div id="profile" class="userPage hidden">
 <h1>My Profile</h1>
-
 <div class="card">
 <div style="font-size:45px">👤</div>
 <h2>MAXPOINT Member</h2>
@@ -538,12 +477,10 @@ No live withdrawal data connected.
 <span>Telegram ID</span>
 <strong>Verified after login</strong>
 </div>
-
 <div class="profile-line">
 <span>Mobile Number</span>
 <strong>Registered Number</strong>
 </div>
-
 <div class="profile-line">
 <span>Account Status</span>
 <strong>Pending Verification</strong>
@@ -555,26 +492,17 @@ Telegram ID and registered mobile number cannot be edited.
 </div>
 </div>
 
-<!-- HELP -->
-
 <div id="help" class="userPage hidden">
 <h1>Help & Support</h1>
-
 <div class="card">
 <h2>MAXPOINT Support</h2>
-<p class="muted">
-Contact our official Telegram bot for assistance.
-</p>
-
+<p class="muted">Contact our official Telegram bot for assistance.</p>
 <a href="https://t.me/Maxpoint_Lifafa_bot"
 target="_blank" class="btn"
 style="display:inline-block;text-decoration:none">
 Open MAXPOINT Bot
 </a>
-
-<p class="muted small">
-Support reference ID: 6743693592
-</p>
+<p class="muted small">Support reference ID: 6743693592</p>
 </div>
 </div>
 
@@ -587,8 +515,13 @@ Support reference ID: 6743693592
 <section id="adminView" class="hidden">
 
 <div class="admin-banner">
-MAXPOINT ADMIN CONSOLE — Preview interface.
-Secure administrator authentication will be added through backend.
+<div class="admin-heading">
+<div>
+<strong>MAXPOINT ADMIN CONSOLE</strong>
+<p class="small">Administrator Control Panel</p>
+</div>
+<button class="btn secondary" onclick="logout()">Logout</button>
+</div>
 </div>
 
 <div class="layout">
@@ -596,15 +529,14 @@ Secure administrator authentication will be added through backend.
 <aside class="card sidebar">
 <div class="brand">MAX<span>POINT</span></div>
 
-<nav class="nav">
-<button onclick="adminPage('adashboard')">▦ Dashboard</button>
-<button onclick="adminPage('users')">♙ Users</button>
-<button onclick="adminPage('alifafa')">✉ Lifafa</button>
-<button onclick="adminPage('gifts')">🎟 Gift Codes</button>
-<button onclick="adminPage('withdrawals')">💸 Withdrawals</button>
-<button onclick="adminPage('settings')">⚙ Settings</button>
-<button onclick="adminPage('logs')">◷ Activity Logs</button>
-<button onclick="logout()">↪ Exit Admin</button>
+<nav class="nav" id="adminNav">
+<button class="active" onclick="adminPage('adashboard',this)">▦ Dashboard</button>
+<button onclick="adminPage('users',this)">♙ Users</button>
+<button onclick="adminPage('alifafa',this)">✉ Lifafa</button>
+<button onclick="adminPage('gifts',this)">🎟 Gift Codes</button>
+<button onclick="adminPage('withdrawals',this)">💸 Withdrawals</button>
+<button onclick="adminPage('settings',this)">⚙ Settings</button>
+<button onclick="adminPage('logs',this)">◷ Activity Logs</button>
 </nav>
 </aside>
 
@@ -612,7 +544,6 @@ Secure administrator authentication will be added through backend.
 
 <div id="adashboard" class="adminPage">
 <h1>Admin Dashboard</h1>
-
 <div class="grid">
 
 <div class="card stat">
@@ -650,12 +581,12 @@ Secure administrator authentication will be added through backend.
 
 <div id="users" class="adminPage hidden">
 <h1>User Management</h1>
-
 <div class="card">
+
 <label>Search by Telegram ID / Mobile / Name</label>
 <input placeholder="Search user">
 
-<button class="btn" disabled>Search — API Required</button>
+<button class="btn" onclick="backendRequired()">Search Users</button>
 
 <div class="table-wrap" style="margin-top:20px">
 <table>
@@ -668,9 +599,7 @@ Secure administrator authentication will be added through backend.
 <th>Action</th>
 </tr>
 <tr>
-<td colspan="6" class="empty">
-User records will load from D1.
-</td>
+<td colspan="6" class="empty">User records will load from D1.</td>
 </tr>
 </table>
 </div>
@@ -684,8 +613,8 @@ and view user transaction history.
 
 <div id="alifafa" class="adminPage hidden">
 <h1>Lifafa Management</h1>
-
 <div class="card">
+
 <label>Campaign Title</label>
 <input placeholder="Lifafa campaign">
 
@@ -701,16 +630,14 @@ and view user transaction history.
 <label>Expiry Date</label>
 <input type="datetime-local">
 
-<button class="btn" disabled>
-Create Lifafa — API Required
-</button>
+<button class="btn" onclick="backendRequired()">Create Lifafa</button>
 </div>
 </div>
 
 <div id="gifts" class="adminPage hidden">
 <h1>Gift Code Management</h1>
-
 <div class="card">
+
 <label>Gift Code</label>
 <input placeholder="MAXPOINT2026">
 
@@ -723,16 +650,14 @@ Create Lifafa — API Required
 <label>Expiry Date</label>
 <input type="datetime-local">
 
-<button class="btn" disabled>
-Create Gift Code — API Required
-</button>
+<button class="btn" onclick="backendRequired()">Create Gift Code</button>
 </div>
 </div>
 
 <div id="withdrawals" class="adminPage hidden">
 <h1>Withdrawal Management</h1>
-
 <div class="card">
+
 <label>Filter Status</label>
 <select>
 <option>All</option>
@@ -754,9 +679,7 @@ Create Gift Code — API Required
 <th>Action</th>
 </tr>
 <tr>
-<td colspan="6" class="empty">
-Withdrawal requests will load from D1.
-</td>
+<td colspan="6" class="empty">Withdrawal requests will load from D1.</td>
 </tr>
 </table>
 </div>
@@ -770,8 +693,8 @@ Rejected requests must refund the wallet exactly once.
 
 <div id="settings" class="adminPage hidden">
 <h1>Platform Settings</h1>
-
 <div class="card">
+
 <label>Minimum Withdrawal</label>
 <input type="number" value="65">
 
@@ -787,19 +710,14 @@ Rejected requests must refund the wallet exactly once.
 <option>Disabled</option>
 </select>
 
-<button class="btn" disabled>
-Save Settings — API Required
-</button>
+<button class="btn" onclick="backendRequired()">Save Settings</button>
 </div>
 </div>
 
 <div id="logs" class="adminPage hidden">
 <h1>Admin Activity Logs</h1>
-
 <div class="card">
-<div class="empty">
-Audit logs will appear after backend connection.
-</div>
+<div class="empty">Audit logs will appear here after backend connection.</div>
 </div>
 </div>
 
@@ -811,56 +729,76 @@ Audit logs will appear after backend connection.
 
 <script>
 function showAuth(id){
-['loginForm','registerForm','forgotForm'].forEach(x=>{
+['loginForm','registerForm','forgotForm'].forEach(function(x){
 document.getElementById(x).classList.toggle('hidden',x!==id);
 });
 }
 
-function authNotice(){
-alert('Backend not connected yet. Real OTP and login will be enabled after Cloudflare setup.');
+function openAdminLogin(){
+document.getElementById('authView').classList.add('hidden');
+document.getElementById('userView').classList.add('hidden');
+document.getElementById('adminView').classList.add('hidden');
+document.getElementById('adminLoginView').classList.remove('hidden');
+}
+
+function backToUserLogin(){
+document.getElementById('adminLoginView').classList.add('hidden');
+document.getElementById('authView').classList.remove('hidden');
+showAuth('loginForm');
+}
+
+function userLogin(){
+alert('User login requires Cloudflare Worker backend connection.');
+}
+
+function registerAccount(){
+alert('Registration and Telegram OTP require backend connection.');
+}
+
+function forgotPassword(){
+alert('Password reset requires backend connection.');
+}
+
+function adminLogin(){
+alert('Admin authentication is not connected yet. Cloudflare Worker API is required before admin access can be enabled.');
+}
+
+function backendRequired(){
+alert('This feature requires the MAXPOINT Cloudflare Worker and D1 database connection.');
 }
 
 function userPage(id,button){
-document.querySelectorAll('.userPage').forEach(x=>x.classList.add('hidden'));
+document.querySelectorAll('.userPage').forEach(function(x){
+x.classList.add('hidden');
+});
 document.getElementById(id).classList.remove('hidden');
 
-document.querySelectorAll('#userNav button').forEach(x=>x.classList.remove('active'));
+document.querySelectorAll('#userNav button').forEach(function(x){
+x.classList.remove('active');
+});
 if(button)button.classList.add('active');
 }
 
-function adminPage(id){
-document.querySelectorAll('.adminPage').forEach(x=>x.classList.add('hidden'));
+function adminPage(id,button){
+document.querySelectorAll('.adminPage').forEach(function(x){
+x.classList.add('hidden');
+});
 document.getElementById(id).classList.remove('hidden');
+
+document.querySelectorAll('#adminNav button').forEach(function(x){
+x.classList.remove('active');
+});
+if(button)button.classList.add('active');
 }
 
 function logout(){
 document.getElementById('userView').classList.add('hidden');
 document.getElementById('adminView').classList.add('hidden');
+document.getElementById('adminLoginView').classList.add('hidden');
 document.getElementById('authView').classList.remove('hidden');
 showAuth('loginForm');
 }
-
-/* Preview shortcuts:
-   Alt + U = User Panel
-   Alt + A = Admin Panel
-   UI preview only. No real authentication.
-*/
-
-document.addEventListener('keydown',function(e){
-if(e.altKey && e.key.toLowerCase()==='u'){
-document.getElementById('authView').classList.add('hidden');
-document.getElementById('adminView').classList.add('hidden');
-document.getElementById('userView').classList.remove('hidden');
-userPage('dashboard');
-}
-if(e.altKey && e.key.toLowerCase()==='a'){
-document.getElementById('authView').classList.add('hidden');
-document.getElementById('userView').classList.add('hidden');
-document.getElementById('adminView').classList.remove('hidden');
-adminPage('adashboard');
-}
-});
 </script>
 
 </body>
-  </html>
+</html>
