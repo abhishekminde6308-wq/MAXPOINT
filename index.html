@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>MAXPOINT</title>
+
+<style>
+:root{
+--bg:#080d18;
+--panel:#101a2b;
+--card:#142238;
+--line:#243752;
+--blue:#248cff;
+--white:#f4f8ff;
+--muted:#91a3bc;
+}
+*{box-sizing:border-box}
+body{
+margin:0;
+background:var(--bg);
+color:var(--white);
+font-family:Arial,sans-serif;
+}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.hidden{display:none!important}
+
+.container{
+max-width:1150px;
+margin:auto;
+padding:20px;
+}
+.brand{
+font-size:23px;
+font-weight:900;
+letter-spacing:2px;
+}
+.brand span{color:#55baff}
+
+.card{
+background:linear-gradient(145deg,#14243a,#0f1a2b);
+border:1px solid var(--line);
+border-radius:17px;
+padding:20px;
+margin-bottom:16px;
+}
+.btn{
+border:0;
+border-radius:11px;
+padding:13px 18px;
+background:linear-gradient(120deg,#36a9ff,#176be8);
+color:white;
+font-weight:bold;
+}
+.btn.secondary{
+background:#1a2b43;
+border:1px solid #2b4260;
+}
+input,select{
+width:100%;
+padding:13px;
+background:#091322;
+border:1px solid #2b405c;
+border-radius:10px;
+color:white;
+margin:8px 0 15px;
+}
+label{
+font-size:13px;
+color:#a9bdd5;
+}
+h1{font-size:27px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 0 25px;
+}
+.pill{
+border:1px solid #29415f;
+border-radius:30px;
+padding:8px 12px;
+color:#b8d9ff;
+font-size:12px;
+}
+.auth{
+max-width:450px;
+margin:45px auto;
+}
+.auth h1{margin-bottom:5px}
+.auth button{width:100%;margin-top:8px}
+.link{
+background:none;
+border:0;
+color:#68bdff;
+padding:12px;
+}
+.layout{
+display:grid;
+grid-template-columns:220px 1fr;
+gap:18px;
+}
+.sidebar{
+align-self:start;
+}
+.nav button{
+display:block;
+width:100%;
+text-align:left;
+padding:13px;
+margin:5px 0;
+border:1px solid transparent;
+border-radius:10px;
+background:transparent;
+color:#9fb2ca;
+}
+.nav button.active,
+.nav button:hover{
+background:#173354;
+color:white;
+border-color:#28517a;
+}
+.balance{
+background:linear-gradient(115deg,#1268c7,#143d83);
+border:1px solid #398de4;
+border-radius:19px;
+padding:25px;
+}
+.amount{
+font-size:38px;
+font-weight:900;
+margin:15px 0;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+.stat strong{
+display:block;
+font-size:23px;
+margin-top:10px;
+}
+.quick{
+text-align:left;
+color:white;
+cursor:pointer;
+}
+.notice{
+background:#102541;
+border:1px solid #28517a;
+border-radius:12px;
+padding:14px;
+font-size:13px;
+line-height:1.6;
+color:#b7d8fa;
+}
+.table-wrap{
+overflow:auto;
+}
+table{
+width:100%;
+border-collapse:collapse;
+min-width:500px;
+}
+th,td{
+padding:13px;
+border-bottom:1px solid #243752;
+text-align:left;
+font-size:12px;
+}
+th{color:#91a9c6}
+.empty{
+text-align:center;
+color:#8298b5;
+padding:25px;
+}
+.profile-line{
+display:flex;
+justify-content:space-between;
+padding:15px 0;
+border-bottom:1px solid #243752;
+font-size:13px;
+}
+.admin-banner{
+background:#30234b;
+padding:15px;
+border-radius:12px;
+margin-bottom:15px;
+font-size:13px;
+}
+.toast{
+position:fixed;
+bottom:20px;
+left:50%;
+transform:translateX(-50%);
+background:white;
+color:#091322;
+padding:13px 18px;
+border-radius:10px;
+font-size:13px;
+z-index:10;
+}
+
+@media(max-width:750px){
+.container{padding:12px}
+.layout{grid-template-columns:1fr}
+.nav{
+display:flex;
+overflow-x:auto;
+gap:5px;
+}
+.nav button{
+white-space:nowrap;
+width:auto;
+}
+.grid{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="top">
+<div class="brand">MAX<span>POINT</span></div>
+<div class="pill">● Secure Rewards Platform</div>
+</header>
+
+<!-- AUTHENTICATION -->
+
+<section id="authView">
+
+<div class="card auth">
+
+<div id="loginForm">
+<h1>Welcome Back</h1>
+<p class="muted">Sign in to your MAXPOINT account.</p>
+
+<label>Mobile Number</label>
+<input id="loginMobile" type="tel"
+maxlength="10" placeholder="10-digit mobile number">
+
+<label>Password</label>
+<input id="loginPassword" type="password"
+placeholder="Enter password">
+
+<button class="btn" onclick="authNotice()">
+Sign In Securely
+</button>
+
+<button class="link" onclick="showAuth('registerForm')">
+Create New Account
+</button>
+
+<button class="link" onclick="showAuth('forgotForm')">
+Forgot Password?
+</button>
+</div>
+
+<div id="registerForm" class="hidden">
+<h1>Create Account</h1>
+<p class="muted">Register using your mobile number.</p>
+
+<label>Mobile Number</label>
+<input id="regMobile" type="tel"
+maxlength="10" placeholder="10-digit mobile number">
+
+<div class="notice">
+Telegram OTP verification will be completed through
+the MAXPOINT Telegram bot.
+</div>
+
+<button class="btn" onclick="authNotice()">
+Continue Registration
+</button>
+
+<button class="link" onclick="showAuth('loginForm')">
+Back to Login
+</button>
+</div>
+
+<div id="forgotForm" class="hidden">
+<h1>Reset Password</h1>
+
+<label>Registered Mobile Number</label>
+<input type="tel" maxlength="10"
+placeholder="Mobile number">
+
+<button class="btn" onclick="authNotice()">
+Continue to OTP
+</button>
+
+<button class="link" onclick="showAuth('loginForm')">
+Back to Login
+</button>
+</div>
+
+</div>
+</section>
+
+<!-- USER PANEL -->
+
+<section id="userView" class="hidden">
+
+<div class="layout">
+
+<aside class="card sidebar">
+<div class="brand">MAX<span>POINT</span></div>
+
+<nav class="nav" id="userNav">
+<button class="active" onclick="userPage('dashboard',this)">⌂ Overview</button>
+<button onclick="userPage('bonus',this)">🎁 Daily Bonus</button>
+<button onclick="userPage('lifafa',this)">✉ Lifafa</button>
+<button onclick="userPage('withdraw',this)">💸 Withdraw</button>
+<button onclick="userPage('history',this)">◷ History</button>
+<button onclick="userPage('profile',this)">◉ Profile</button>
+<button onclick="userPage('help',this)">? Help & Support</button>
+<button onclick="logout()">↪ Logout</button>
+</nav>
+</aside>
+
+<main>
+
+<!-- DASHBOARD -->
+
+<div id="dashboard" class="userPage">
+
+<h1>Dashboard</h1>
+<p class="muted">Your rewards at a glance.</p>
+
+<div class="balance">
+<div class="small">AVAILABLE BALANCE</div>
+<div class="amount">₹—</div>
+<div class="small">Wallet data will load after backend connection.</div>
+</div>
+
+<div class="grid" style="margin-top:15px">
+
+<div class="card stat">
+<span class="muted small">Daily Bonus</span>
+<strong>₹1–₹5</strong>
+</div>
+
+<div class="card stat">
+<span class="muted small">Lifafa Reward</span>
+<strong>₹10–₹35</strong>
+</div>
+
+<div class="card stat">
+<span class="muted small">Minimum Withdraw</span>
+<strong>₹65</strong>
+</div>
+
+</div>
+
+<div class="card quick" onclick="userPage('bonus')">
+🎁 Daily Bonus
+<p class="muted small">Claim your daily reward.</p>
+</div>
+
+<div class="card quick" onclick="userPage('lifafa')">
+✉ MAXPOINT Lifafa
+<p class="muted small">Explore available rewards.</p>
+</div>
+
+<div class="card quick" onclick="userPage('withdraw')">
+💸 Withdraw Money
+<p class="muted small">Manage your payout.</p>
+</div>
+
+<div class="notice">
+Wallet and reward actions will activate after
+Cloudflare Worker and D1 connection.
+</div>
+
+</div>
+
+<!-- DAILY BONUS -->
+
+<div id="bonus" class="userPage hidden">
+<h1>Daily Bonus</h1>
+
+<div class="card">
+<div style="font-size:45px">🎁</div>
+<h2>Daily Reward</h2>
+<p class="muted">
+Receive a random reward between ₹1 and ₹5.
+</p>
+
+<div class="pill">₹1 – ₹5</div>
+
+<br><br>
+<button class="btn" disabled>
+Claim Bonus — Backend Required
+</button>
+</div>
+</div>
+
+<!-- LIFAFA -->
+
+<div id="lifafa" class="userPage hidden">
+<h1>MAXPOINT Lifafa</h1>
+
+<div class="card">
+<div style="font-size:45px">✉️</div>
+<h2>Open Your Lifafa</h2>
+
+<p class="muted">
+Available reward range: ₹10–₹35.
+</p>
+
+<div class="notice">
+Required channel: @ABMloots
+
+<br>
+Membership will be verified server-side
+on every claim attempt.
+</div>
+
+<br>
+<button class="btn" disabled>
+Claim Lifafa — Backend Required
+</button>
+</div>
+</div>
+
+<!-- WITHDRAW -->
+
+<div id="withdraw" class="userPage hidden">
+<h1>Withdraw Funds</h1>
+
+<div class="card">
+
+<div class="grid">
+<div class="stat">
+<span class="muted small">Minimum</span>
+<strong>₹65</strong>
+</div>
+
+<div class="stat">
+<span class="muted small">Fee</span>
+<strong>₹1</strong>
+</div>
+</div>
+
+<label>Withdrawal Amount</label>
+<input type="number" min="65" placeholder="Minimum ₹65">
+
+<label>Payout Method</label>
+<select>
+<option>Select Method</option>
+<option>UPI</option>
+<option>Bank Account</option>
+</select>
+
+<h3>UPI Details</h3>
+<label>UPI ID</label>
+<input placeholder="yourname@bank">
+
+<h3>Bank Details</h3>
+
+<label>Account Holder Name</label>
+<input placeholder="Account holder name">
+
+<label>Account Number</label>
+<input placeholder="Bank account number">
+
+<label>IFSC Code</label>
+<input placeholder="IFSC code">
+
+<div class="notice">
+One UPI ID and one bank account can be saved.
+Updating details replaces the previous details.
+</div>
+
+<br>
+<button class="btn" disabled>
+Save Details — Backend Required
+</button>
+
+<button class="btn secondary" disabled>
+Submit Withdrawal — Backend Required
+</button>
+
+</div>
+</div>
+
+<!-- HISTORY -->
+
+<div id="history" class="userPage hidden">
+<h1>Transaction History</h1>
+
+<div class="card table-wrap">
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Description</th>
+<th>Type</th>
+<th>Amount</th>
+<th>Status</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+<td colspan="5" class="empty">
+Real transactions will appear after backend connection.
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<div class="card">
+<h2>Withdrawal History</h2>
+<div class="empty">
+No live withdrawal data connected.
+</div>
+</div>
+</div>
+
+<!-- PROFILE -->
+
+<div id="profile" class="userPage hidden">
+<h1>My Profile</h1>
+
+<div class="card">
+<div style="font-size:45px">👤</div>
+<h2>MAXPOINT Member</h2>
+
+<div class="profile-line">
+<span>Telegram ID</span>
+<strong>Verified after login</strong>
+</div>
+
+<div class="profile-line">
+<span>Mobile Number</span>
+<strong>Registered Number</strong>
+</div>
+
+<div class="profile-line">
+<span>Account Status</span>
+<strong>Pending Verification</strong>
+</div>
+
+<p class="muted small">
+Telegram ID and registered mobile number cannot be edited.
+</p>
+</div>
+</div>
+
+<!-- HELP -->
+
+<div id="help" class="userPage hidden">
+<h1>Help & Support</h1>
+
+<div class="card">
+<h2>MAXPOINT Support</h2>
+<p class="muted">
+Contact our official Telegram bot for assistance.
+</p>
+
+<a href="https://t.me/Maxpoint_Lifafa_bot"
+target="_blank" class="btn"
+style="display:inline-block;text-decoration:none">
+Open MAXPOINT Bot
+</a>
+
+<p class="muted small">
+Support reference ID: 6743693592
+</p>
+</div>
+</div>
+
+</main>
+</div>
+</section>
+
+<!-- ADMIN PANEL -->
+
+<section id="adminView" class="hidden">
+
+<div class="admin-banner">
+MAXPOINT ADMIN CONSOLE — Preview interface.
+Secure administrator authentication will be added through backend.
+</div>
+
+<div class="layout">
+
+<aside class="card sidebar">
+<div class="brand">MAX<span>POINT</span></div>
+
+<nav class="nav">
+<button onclick="adminPage('adashboard')">▦ Dashboard</button>
+<button onclick="adminPage('users')">♙ Users</button>
+<button onclick="adminPage('alifafa')">✉ Lifafa</button>
+<button onclick="adminPage('gifts')">🎟 Gift Codes</button>
+<button onclick="adminPage('withdrawals')">💸 Withdrawals</button>
+<button onclick="adminPage('settings')">⚙ Settings</button>
+<button onclick="adminPage('logs')">◷ Activity Logs</button>
+<button onclick="logout()">↪ Exit Admin</button>
+</nav>
+</aside>
+
+<main>
+
+<div id="adashboard" class="adminPage">
+<h1>Admin Dashboard</h1>
+
+<div class="grid">
+
+<div class="card stat">
+<span class="muted">Registered Users</span>
+<strong>—</strong>
+</div>
+
+<div class="card stat">
+<span class="muted">Active Users</span>
+<strong>—</strong>
+</div>
+
+<div class="card stat">
+<span class="muted">Lifafa Claims</span>
+<strong>—</strong>
+</div>
+
+<div class="card stat">
+<span class="muted">Rewards Distributed</span>
+<strong>—</strong>
+</div>
+
+<div class="card stat">
+<span class="muted">Pending Withdrawals</span>
+<strong>—</strong>
+</div>
+
+<div class="card stat">
+<span class="muted">Completed Withdrawals</span>
+<strong>—</strong>
+</div>
+
+</div>
+</div>
+
+<div id="users" class="adminPage hidden">
+<h1>User Management</h1>
+
+<div class="card">
+<label>Search by Telegram ID / Mobile / Name</label>
+<input placeholder="Search user">
+
+<button class="btn" disabled>Search — API Required</button>
+
+<div class="table-wrap" style="margin-top:20px">
+<table>
+<tr>
+<th>User</th>
+<th>Telegram ID</th>
+<th>Mobile</th>
+<th>Balance</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+<tr>
+<td colspan="6" class="empty">
+User records will load from D1.
+</td>
+</tr>
+</table>
+</div>
+
+<p class="muted small">
+Block/unblock users, add/deduct balance with reason,
+and view user transaction history.
+</p>
+</div>
+</div>
+
+<div id="alifafa" class="adminPage hidden">
+<h1>Lifafa Management</h1>
+
+<div class="card">
+<label>Campaign Title</label>
+<input placeholder="Lifafa campaign">
+
+<label>Minimum Reward</label>
+<input type="number" value="10">
+
+<label>Maximum Reward</label>
+<input type="number" value="35">
+
+<label>Claim Limit</label>
+<input type="number" placeholder="Maximum claims">
+
+<label>Expiry Date</label>
+<input type="datetime-local">
+
+<button class="btn" disabled>
+Create Lifafa — API Required
+</button>
+</div>
+</div>
+
+<div id="gifts" class="adminPage hidden">
+<h1>Gift Code Management</h1>
+
+<div class="card">
+<label>Gift Code</label>
+<input placeholder="MAXPOINT2026">
+
+<label>Reward Amount</label>
+<input type="number">
+
+<label>Redemption Limit</label>
+<input type="number">
+
+<label>Expiry Date</label>
+<input type="datetime-local">
+
+<button class="btn" disabled>
+Create Gift Code — API Required
+</button>
+</div>
+</div>
+
+<div id="withdrawals" class="adminPage hidden">
+<h1>Withdrawal Management</h1>
+
+<div class="card">
+<label>Filter Status</label>
+<select>
+<option>All</option>
+<option>Pending</option>
+<option>Approved</option>
+<option>Processing</option>
+<option>Completed</option>
+<option>Rejected</option>
+</select>
+
+<div class="table-wrap">
+<table>
+<tr>
+<th>Request ID</th>
+<th>User</th>
+<th>Amount</th>
+<th>Fee</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+<tr>
+<td colspan="6" class="empty">
+Withdrawal requests will load from D1.
+</td>
+</tr>
+</table>
+</div>
+
+<p class="muted small">
+Pending → Approved → Processing → Completed.
+Rejected requests must refund the wallet exactly once.
+</p>
+</div>
+</div>
+
+<div id="settings" class="adminPage hidden">
+<h1>Platform Settings</h1>
+
+<div class="card">
+<label>Minimum Withdrawal</label>
+<input type="number" value="65">
+
+<label>Withdrawal Fee</label>
+<input type="number" value="1">
+
+<label>Channel Username</label>
+<input value="@ABMloots">
+
+<label>Membership Verification</label>
+<select>
+<option>Enabled</option>
+<option>Disabled</option>
+</select>
+
+<button class="btn" disabled>
+Save Settings — API Required
+</button>
+</div>
+</div>
+
+<div id="logs" class="adminPage hidden">
+<h1>Admin Activity Logs</h1>
+
+<div class="card">
+<div class="empty">
+Audit logs will appear after backend connection.
+</div>
+</div>
+</div>
+
+</main>
+</div>
+</section>
+
+</div>
+
+<script>
+function showAuth(id){
+['loginForm','registerForm','forgotForm'].forEach(x=>{
+document.getElementById(x).classList.toggle('hidden',x!==id);
+});
+}
+
+function authNotice(){
+alert('Backend not connected yet. Real OTP and login will be enabled after Cloudflare setup.');
+}
+
+function userPage(id,button){
+document.querySelectorAll('.userPage').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+
+document.querySelectorAll('#userNav button').forEach(x=>x.classList.remove('active'));
+if(button)button.classList.add('active');
+}
+
+function adminPage(id){
+document.querySelectorAll('.adminPage').forEach(x=>x.classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+}
+
+function logout(){
+document.getElementById('userView').classList.add('hidden');
+document.getElementById('adminView').classList.add('hidden');
+document.getElementById('authView').classList.remove('hidden');
+showAuth('loginForm');
+}
+
+/* Preview shortcuts:
+   Alt + U = User Panel
+   Alt + A = Admin Panel
+   UI preview only. No real authentication.
+*/
+
+document.addEventListener('keydown',function(e){
+if(e.altKey && e.key.toLowerCase()==='u'){
+document.getElementById('authView').classList.add('hidden');
+document.getElementById('adminView').classList.add('hidden');
+document.getElementById('userView').classList.remove('hidden');
+userPage('dashboard');
+}
+if(e.altKey && e.key.toLowerCase()==='a'){
+document.getElementById('authView').classList.add('hidden');
+document.getElementById('userView').classList.add('hidden');
+document.getElementById('adminView').classList.remove('hidden');
+adminPage('adashboard');
+}
+});
+</script>
+
+</body>
+  </html>
