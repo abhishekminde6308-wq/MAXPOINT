@@ -8,176 +8,61 @@
 
 <style>
 :root{
---bg:#080d18;
---panel:#101a2b;
---card:#142238;
---line:#243752;
---blue:#248cff;
---white:#f4f8ff;
---muted:#91a3bc;
+  --bg:#080d18;--panel:#101a2b;--card:#142238;
+  --line:#243752;--blue:#248cff;--white:#f4f8ff;
+  --muted:#91a3bc;
 }
 *{box-sizing:border-box}
-body{
-margin:0;
-background:var(--bg);
-color:var(--white);
-font-family:Arial,sans-serif;
-}
+body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,sans-serif}
 button,input,select{font:inherit}
 button{cursor:pointer}
 .hidden{display:none!important}
-.container{max-width:1150px;margin:auto;padding:20px}
+.container{max-width:1150px;margin:auto;padding:16px}
 .brand{font-size:23px;font-weight:900;letter-spacing:2px}
 .brand span{color:#55baff}
-.card{
-background:linear-gradient(145deg,#14243a,#0f1a2b);
-border:1px solid var(--line);
-border-radius:17px;
-padding:20px;
-margin-bottom:16px;
-}
-.btn{
-border:0;
-border-radius:11px;
-padding:13px 18px;
-background:linear-gradient(120deg,#36a9ff,#176be8);
-color:white;
-font-weight:bold;
-}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 0 22px}
+.pill{border:1px solid #29415f;border-radius:30px;padding:8px 12px;color:#b8d9ff;font-size:12px}
+.card{background:linear-gradient(145deg,#14243a,#0f1a2b);border:1px solid var(--line);border-radius:17px;padding:20px;margin-bottom:16px}
+.btn{border:0;border-radius:11px;padding:13px 18px;background:linear-gradient(120deg,#36a9ff,#176be8);color:white;font-weight:bold}
 .btn.secondary{background:#1a2b43;border:1px solid #2b4260}
-input,select{
-width:100%;
-padding:13px;
-background:#091322;
-border:1px solid #2b405c;
-border-radius:10px;
-color:white;
-margin:8px 0 15px;
-}
+.btn.danger{background:#7b2635}
+input,select{width:100%;padding:13px;background:#091322;border:1px solid #2b405c;border-radius:10px;color:white;margin:8px 0 15px}
 label{font-size:13px;color:#a9bdd5}
-h1{font-size:27px}
+h1{font-size:27px;margin:8px 0}
+h2{font-size:19px}
 .muted{color:var(--muted)}
 .small{font-size:12px}
-.top{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:15px 0 25px;
-gap:10px;
-}
-.top-actions{display:flex;align-items:center;gap:10px}
-.pill{
-border:1px solid #29415f;
-border-radius:30px;
-padding:8px 12px;
-color:#b8d9ff;
-font-size:12px;
-}
-.admin-login-btn{
-background:#182b45;
-border:1px solid #328fe0;
-color:#8dccff;
-border-radius:10px;
-padding:10px 13px;
-font-weight:bold;
-}
-.auth{max-width:450px;margin:35px auto}
-.auth h1{margin-bottom:5px}
+.auth{max-width:460px;margin:28px auto}
 .auth .btn{width:100%;margin-top:8px}
-.link{
-background:none;
-border:0;
-color:#68bdff;
-padding:12px;
-}
-.layout{
-display:grid;
-grid-template-columns:220px 1fr;
-gap:18px;
-}
+.link{background:none;border:0;color:#68bdff;padding:12px}
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px}
 .sidebar{align-self:start}
-.nav button{
-display:block;
-width:100%;
-text-align:left;
-padding:13px;
-margin:5px 0;
-border:1px solid transparent;
-border-radius:10px;
-background:transparent;
-color:#9fb2ca;
-}
-.nav button.active,.nav button:hover{
-background:#173354;
-color:white;
-border-color:#28517a;
-}
-.balance{
-background:linear-gradient(115deg,#1268c7,#143d83);
-border:1px solid #398de4;
-border-radius:19px;
-padding:25px;
-}
+.nav button{display:block;width:100%;text-align:left;padding:13px;margin:5px 0;border:1px solid transparent;border-radius:10px;background:transparent;color:#9fb2ca}
+.nav button.active,.nav button:hover{background:#173354;color:white;border-color:#28517a}
+.balance{background:linear-gradient(115deg,#1268c7,#143d83);border:1px solid #398de4;border-radius:19px;padding:25px}
 .amount{font-size:38px;font-weight:900;margin:15px 0}
-.grid{
-display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:14px;
-}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .stat strong{display:block;font-size:23px;margin-top:10px}
-.quick{text-align:left;color:white;cursor:pointer}
-.notice{
-background:#102541;
-border:1px solid #28517a;
-border-radius:12px;
-padding:14px;
-font-size:13px;
-line-height:1.6;
-color:#b7d8fa;
-}
+.quick{cursor:pointer}
+.notice{background:#102541;border:1px solid #28517a;border-radius:12px;padding:14px;font-size:13px;line-height:1.6;color:#b7d8fa}
+.status{padding:11px 13px;border-radius:10px;background:#102541;color:#b7d8fa;margin:12px 0;font-size:13px;white-space:pre-wrap}
+.status.error{background:#3a1720;color:#ffc3cb}
+.status.success{background:#103326;color:#b7ffe1}
 .table-wrap{overflow:auto}
-table{
-width:100%;
-border-collapse:collapse;
-min-width:500px;
-}
-th,td{
-padding:13px;
-border-bottom:1px solid #243752;
-text-align:left;
-font-size:12px;
-}
+table{width:100%;border-collapse:collapse;min-width:520px}
+th,td{padding:12px;border-bottom:1px solid #243752;text-align:left;font-size:12px}
 th{color:#91a9c6}
 .empty{text-align:center;color:#8298b5;padding:25px}
-.profile-line{
-display:flex;
-justify-content:space-between;
-padding:15px 0;
-border-bottom:1px solid #243752;
-font-size:13px;
-}
-.admin-banner{
-background:#173354;
-border:1px solid #28517a;
-padding:15px;
-border-radius:12px;
-margin-bottom:15px;
-font-size:13px;
-}
-.admin-heading{
-display:flex;
-justify-content:space-between;
-align-items:center;
-gap:10px;
-}
+.profile-line{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid #243752;font-size:13px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:11px;border-radius:20px;padding:5px 9px;background:#183957;color:#b9dcff}
 @media(max-width:750px){
-.container{padding:12px}
-.layout{grid-template-columns:1fr}
-.nav{display:flex;overflow-x:auto;gap:5px}
-.nav button{white-space:nowrap;width:auto}
-.grid{grid-template-columns:1fr 1fr}
-.top{flex-wrap:wrap}
-.top-actions{margin-left:auto}
+ .container{padding:12px}
+ .layout{grid-template-columns:1fr}
+ .nav{display:flex;overflow-x:auto;gap:5px}
+ .nav button{white-space:nowrap;width:auto}
+ .grid{grid-template-columns:1fr 1fr}
+ .top{flex-wrap:wrap}
 }
 </style>
 </head>
@@ -186,619 +71,798 @@ gap:10px;
 <div class="container">
 
 <header class="top">
-<div class="brand">MAX<span>POINT</span></div>
-
-<div class="top-actions">
-<div class="pill">● Secure Platform</div>
-<button class="admin-login-btn" onclick="openAdminLogin()">
-Admin Login
-</button>
-</div>
+ <div class="brand">MAX<span>POINT</span></div>
+ <div class="pill">● Secure Rewards Platform</div>
 </header>
 
-<!-- USER AUTHENTICATION -->
+<div id="globalMsg"></div>
 
+<!-- AUTHENTICATION -->
 <section id="authView">
-<div class="card auth">
+ <div class="card auth">
 
-<div id="loginForm">
-<h1>Welcome Back</h1>
-<p class="muted">Sign in to your MAXPOINT account.</p>
+  <div id="loginForm">
+   <h1>Welcome Back</h1>
+   <p class="muted">Sign in to your MAXPOINT account.</p>
 
-<label>Mobile Number</label>
-<input id="loginMobile" type="tel" maxlength="10"
-placeholder="10-digit mobile number">
+   <label>Mobile Number</label>
+   <input id="loginMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
 
-<label>Password</label>
-<input id="loginPassword" type="password"
-placeholder="Enter password">
+   <label>Password</label>
+   <input id="loginPassword" type="password" placeholder="Enter password">
 
-<button class="btn" onclick="userLogin()">
-Sign In Securely
-</button>
+   <button class="btn" onclick="userLogin()">Sign In Securely</button>
+   <button class="link" onclick="showAuth('registerForm')">Create New Account</button>
+   <button class="link" onclick="showAuth('forgotForm')">Forgot Password?</button>
+  </div>
 
-<button class="link" onclick="showAuth('registerForm')">
-Create New Account
-</button>
+  <div id="registerForm" class="hidden">
+   <h1>Create Account</h1>
+   <p class="muted">Register your MAXPOINT account.</p>
 
-<button class="link" onclick="showAuth('forgotForm')">
-Forgot Password?
-</button>
-</div>
+   <label>Mobile Number</label>
+   <input id="regMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number">
 
-<div id="registerForm" class="hidden">
-<h1>Create Account</h1>
-<p class="muted">Register your MAXPOINT account.</p>
+   <button class="btn" onclick="startRegistration()">Continue Registration</button>
 
-<label>Mobile Number</label>
-<input id="regMobile" type="tel" maxlength="10"
-placeholder="10-digit mobile number">
+   <div id="regStep2" class="hidden">
+    <div class="notice">
+     Open the official MAXPOINT Telegram bot, start it and receive your OTP.
+    </div>
+    <p><a id="regBotLink" href="https://t.me/Maxpoint_Lifafa_bot" target="_blank" style="color:#68bdff">Open MAXPOINT Bot ↗</a></p>
 
-<div class="notice">
-Registration requires Telegram identity verification
-and OTP through the official MAXPOINT bot.
-</div>
+    <label>OTP</label>
+    <input id="regOtp" inputmode="numeric" maxlength="6" placeholder="6-digit OTP">
 
-<button class="btn" onclick="registerAccount()">
-Continue Registration
-</button>
+    <label>Full Name</label>
+    <input id="regName" placeholder="Your name">
 
-<button class="link" onclick="showAuth('loginForm')">
-Back to Login
-</button>
-</div>
+    <label>Password</label>
+    <input id="regPassword" type="password" placeholder="Minimum 8 characters">
 
-<div id="forgotForm" class="hidden">
-<h1>Reset Password</h1>
+    <button class="btn" onclick="completeRegistration()">Verify & Create Account</button>
+   </div>
 
-<label>Registered Mobile Number</label>
-<input id="forgotMobile" type="tel" maxlength="10"
-placeholder="Mobile number">
+   <button class="link" onclick="showAuth('loginForm')">Back to Login</button>
+  </div>
 
-<button class="btn" onclick="forgotPassword()">
-Continue to OTP
-</button>
+  <div id="forgotForm" class="hidden">
+   <h1>Reset Password</h1>
+   <label>Registered Mobile Number</label>
+   <input id="forgotMobile" type="tel" inputmode="numeric" maxlength="10" placeholder="Mobile number">
+   <button class="btn" onclick="startForgot()">Send Reset OTP</button>
 
-<button class="link" onclick="showAuth('loginForm')">
-Back to Login
-</button>
-</div>
+   <div id="forgotStep2" class="hidden">
+    <p><a id="forgotBotLink" href="https://t.me/Maxpoint_Lifafa_bot" target="_blank" style="color:#68bdff">Open MAXPOINT Bot ↗</a></p>
+    <label>OTP</label>
+    <input id="forgotOtp" inputmode="numeric" maxlength="6" placeholder="6-digit OTP">
+    <label>New Password</label>
+    <input id="newPassword" type="password" placeholder="Minimum 8 characters">
+    <button class="btn" onclick="completeForgot()">Update Password</button>
+   </div>
 
-</div>
-</section>
+   <button class="link" onclick="showAuth('loginForm')">Back to Login</button>
+  </div>
 
-<!-- ADMIN LOGIN -->
-
-<section id="adminLoginView" class="hidden">
-<div class="card auth">
-
-<h1>Admin Login</h1>
-<p class="muted">MAXPOINT Administrator Access</p>
-
-<label>Admin ID</label>
-<input id="adminId" type="text"
-placeholder="Enter Admin ID">
-
-<label>Admin Password</label>
-<input id="adminPassword" type="password"
-placeholder="Enter Admin Password">
-
-<button class="btn" onclick="adminLogin()">
-Secure Admin Sign In
-</button>
-
-<button class="link" onclick="backToUserLogin()">
-← Back to User Login
-</button>
-
-<div class="notice">
-Administrator access is verified through the secure
-Cloudflare Worker backend. Backend connection is
-required before this login can be activated.
-</div>
-
-</div>
+ </div>
 </section>
 
 <!-- USER PANEL -->
-
 <section id="userView" class="hidden">
 <div class="layout">
 
 <aside class="card sidebar">
-<div class="brand">MAX<span>POINT</span></div>
-
-<nav class="nav" id="userNav">
-<button class="active" onclick="userPage('dashboard',this)">⌂ Overview</button>
-<button onclick="userPage('bonus',this)">🎁 Daily Bonus</button>
-<button onclick="userPage('lifafa',this)">✉ Lifafa</button>
-<button onclick="userPage('withdraw',this)">💸 Withdraw</button>
-<button onclick="userPage('history',this)">◷ History</button>
-<button onclick="userPage('profile',this)">◉ Profile</button>
-<button onclick="userPage('help',this)">? Help & Support</button>
-<button onclick="logout()">↪ Logout</button>
-</nav>
+ <div class="brand">MAX<span>POINT</span></div>
+ <nav class="nav" id="userNav">
+  <button class="active" onclick="userPage('dashboard',this)">⌂ Overview</button>
+  <button onclick="userPage('bonus',this);loadDaily()">🎁 Daily Bonus</button>
+  <button onclick="userPage('lifafa',this);loadLifafa()">✉ Lifafa</button>
+  <button onclick="userPage('gift',this)">🎟 Gift Code</button>
+  <button onclick="userPage('withdraw',this);loadPayout()">💸 Withdraw</button>
+  <button onclick="userPage('history',this);loadHistory()">◷ History</button>
+  <button onclick="userPage('profile',this);loadProfile()">◉ Profile</button>
+  <button onclick="userPage('help',this)">? Help & Support</button>
+  <button onclick="logout()">↪ Logout</button>
+ </nav>
 </aside>
 
 <main>
 
 <div id="dashboard" class="userPage">
-<h1>Dashboard</h1>
-<p class="muted">Your rewards at a glance.</p>
+ <h1>Dashboard</h1>
+ <p class="muted">Your rewards at a glance.</p>
 
-<div class="balance">
-<div class="small">AVAILABLE BALANCE</div>
-<div class="amount">₹—</div>
-<div class="small">Wallet balance loads after secure login.</div>
-</div>
+ <div class="balance">
+  <div class="small">AVAILABLE BALANCE</div>
+  <div class="amount" id="walletBalance">₹—</div>
+  <div class="small" id="welcomeName">Welcome to MAXPOINT</div>
+ </div>
 
-<div class="grid" style="margin-top:15px">
-<div class="card stat">
-<span class="muted small">Daily Bonus</span>
-<strong>₹1–₹5</strong>
-</div>
-<div class="card stat">
-<span class="muted small">Lifafa Reward</span>
-<strong>₹10–₹35</strong>
-</div>
-<div class="card stat">
-<span class="muted small">Minimum Withdraw</span>
-<strong>₹65</strong>
-</div>
-</div>
+ <div class="grid" style="margin-top:15px">
+  <div class="card stat"><span class="muted small">Daily Bonus</span><strong>₹1–₹5</strong></div>
+  <div class="card stat"><span class="muted small">Lifafa</span><strong>Rewards</strong></div>
+  <div class="card stat"><span class="muted small">Minimum Withdraw</span><strong id="minCard">₹65</strong></div>
+ </div>
 
-<div class="card quick" onclick="userPage('bonus')">
-🎁 Daily Bonus
-<p class="muted small">Claim your daily reward.</p>
-</div>
-
-<div class="card quick" onclick="userPage('lifafa')">
-✉ MAXPOINT Lifafa
-<p class="muted small">Explore available rewards.</p>
-</div>
-
-<div class="card quick" onclick="userPage('withdraw')">
-💸 Withdraw Money
-<p class="muted small">Manage your payout.</p>
-</div>
+ <div class="card quick" onclick="userPage('bonus');loadDaily()">🎁 Daily Bonus<p class="muted small">Claim your daily reward.</p></div>
+ <div class="card quick" onclick="userPage('lifafa');loadLifafa()">✉ MAXPOINT Lifafa<p class="muted small">Explore available rewards.</p></div>
+ <div class="card quick" onclick="userPage('withdraw');loadPayout()">💸 Withdraw Money<p class="muted small">Manage your payout.</p></div>
 </div>
 
 <div id="bonus" class="userPage hidden">
-<h1>Daily Bonus</h1>
-<div class="card">
-<div style="font-size:45px">🎁</div>
-<h2>Daily Reward</h2>
-<p class="muted">Receive a random reward between ₹1 and ₹5.</p>
-<div class="pill">₹1 – ₹5</div>
-<br><br>
-<button class="btn" onclick="backendRequired()">Claim Daily Bonus</button>
-</div>
+ <h1>Daily Bonus</h1>
+ <div class="card">
+  <div style="font-size:42px">🎁</div>
+  <h2>Daily Reward</h2>
+  <p class="muted">Claim one random reward between ₹1 and ₹5.</p>
+  <div id="dailyInfo" class="status">Loading…</div>
+  <button class="btn" onclick="claimDaily()">Claim Daily Bonus</button>
+ </div>
 </div>
 
 <div id="lifafa" class="userPage hidden">
-<h1>MAXPOINT Lifafa</h1>
-<div class="card">
-<div style="font-size:45px">✉️</div>
-<h2>Open Your Lifafa</h2>
-<p class="muted">Available reward range: ₹10–₹35.</p>
-<div class="notice">
-Required channel: @ABMloots<br>
-Membership is verified server-side on every claim.
+ <h1>MAXPOINT Lifafa</h1>
+ <div id="lifafaList" class="card empty">Loading campaigns…</div>
 </div>
-<br>
-<button class="btn" onclick="backendRequired()">Claim Lifafa</button>
-</div>
+
+<div id="gift" class="userPage hidden">
+ <h1>Redeem Gift Code</h1>
+ <div class="card">
+  <label>Gift Code</label>
+  <input id="giftCode" placeholder="Enter gift code">
+  <button class="btn" onclick="redeemGift()">Redeem Code</button>
+ </div>
 </div>
 
 <div id="withdraw" class="userPage hidden">
-<h1>Withdraw Funds</h1>
-<div class="card">
+ <h1>Withdraw Funds</h1>
+ <div class="card">
+  <div class="grid">
+   <div class="stat"><span class="muted small">Minimum</span><strong id="minWithdraw">₹65</strong></div>
+   <div class="stat"><span class="muted small">Fee</span><strong id="withdrawFee">₹1</strong></div>
+  </div>
 
-<div class="grid">
-<div class="stat">
-<span class="muted small">Minimum</span>
-<strong>₹65</strong>
-</div>
-<div class="stat">
-<span class="muted small">Fee</span>
-<strong>₹1</strong>
-</div>
-</div>
+  <h2>Payout Details</h2>
+  <label>Payout Method</label>
+  <select id="payoutType" onchange="togglePayout()">
+   <option value="upi">UPI</option>
+   <option value="bank">Bank Account</option>
+  </select>
 
-<label>Withdrawal Amount</label>
-<input type="number" min="65" placeholder="Minimum ₹65">
+  <div id="upiFields">
+   <label>UPI ID</label>
+   <input id="upiId" placeholder="yourname@bank">
+  </div>
 
-<label>Payout Method</label>
-<select>
-<option>Select Method</option>
-<option>UPI</option>
-<option>Bank Account</option>
-</select>
+  <div id="bankFields" class="hidden">
+   <label>Account Holder Name</label>
+   <input id="bankName" placeholder="Account holder name">
+   <label>Account Number</label>
+   <input id="bankAccount" inputmode="numeric" placeholder="Account number">
+   <label>IFSC Code</label>
+   <input id="bankIfsc" placeholder="IFSC code">
+  </div>
 
-<h3>UPI Details</h3>
-<label>UPI ID</label>
-<input placeholder="yourname@bank">
+  <button class="btn secondary" onclick="savePayout()">Save Payout Details</button>
 
-<h3>Bank Details</h3>
-<label>Account Holder Name</label>
-<input placeholder="Account holder name">
+  <hr style="border-color:#243752;margin:22px 0">
 
-<label>Account Number</label>
-<input placeholder="Bank account number">
-
-<label>IFSC Code</label>
-<input placeholder="IFSC code">
-
-<div class="notice">
-One UPI ID and one bank account can be saved.
-Updating details replaces the previous details.
-</div>
-
-<br>
-<button class="btn" onclick="backendRequired()">Save Payout Details</button>
-<button class="btn secondary" onclick="backendRequired()">Submit Withdrawal</button>
-</div>
+  <label>Withdrawal Amount (₹)</label>
+  <input id="withdrawAmount" type="number" min="65" placeholder="Minimum ₹65">
+  <button class="btn" onclick="submitWithdrawal()">Submit Withdrawal</button>
+ </div>
 </div>
 
 <div id="history" class="userPage hidden">
-<h1>Transaction History</h1>
-<div class="card table-wrap">
-<table>
-<thead>
-<tr>
-<th>Date</th>
-<th>Description</th>
-<th>Type</th>
-<th>Amount</th>
-<th>Status</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td colspan="5" class="empty">No transaction data connected yet.</td>
-</tr>
-</tbody>
-</table>
-</div>
-
-<div class="card">
-<h2>Withdrawal History</h2>
-<div class="empty">Withdrawal history will appear here.</div>
-</div>
+ <h1>Transaction History</h1>
+ <div class="card table-wrap">
+  <table>
+   <thead><tr><th>Date</th><th>Description</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
+   <tbody id="historyRows"><tr><td colspan="5" class="empty">Loading…</td></tr></tbody>
+  </table>
+ </div>
+ <div class="card">
+  <h2>Withdrawal History</h2>
+  <div id="withdrawRows" class="empty">Loading…</div>
+ </div>
 </div>
 
 <div id="profile" class="userPage hidden">
-<h1>My Profile</h1>
-<div class="card">
-<div style="font-size:45px">👤</div>
-<h2>MAXPOINT Member</h2>
-
-<div class="profile-line">
-<span>Telegram ID</span>
-<strong>Verified after login</strong>
-</div>
-<div class="profile-line">
-<span>Mobile Number</span>
-<strong>Registered Number</strong>
-</div>
-<div class="profile-line">
-<span>Account Status</span>
-<strong>Pending Verification</strong>
-</div>
-
-<p class="muted small">
-Telegram ID and registered mobile number cannot be edited.
-</p>
-</div>
+ <h1>My Profile</h1>
+ <div class="card">
+  <div style="font-size:42px">👤</div>
+  <h2 id="profileName">MAXPOINT Member</h2>
+  <div class="profile-line"><span>Telegram ID</span><strong id="profileTelegram">—</strong></div>
+  <div class="profile-line"><span>Mobile Number</span><strong id="profileMobile">—</strong></div>
+  <div class="profile-line"><span>Account Status</span><strong id="profileStatus">—</strong></div>
+  <div class="profile-line"><span>Balance</span><strong id="profileBalance">—</strong></div>
+ </div>
 </div>
 
 <div id="help" class="userPage hidden">
-<h1>Help & Support</h1>
-<div class="card">
-<h2>MAXPOINT Support</h2>
-<p class="muted">Contact our official Telegram bot for assistance.</p>
-<a href="https://t.me/Maxpoint_Lifafa_bot"
-target="_blank" class="btn"
-style="display:inline-block;text-decoration:none">
-Open MAXPOINT Bot
-</a>
-<p class="muted small">Support reference ID: 6743693592</p>
-</div>
+ <h1>Help & Support</h1>
+ <div class="card">
+  <h2>MAXPOINT Support</h2>
+  <p class="muted">Contact our official Telegram bot for assistance.</p>
+  <a href="https://t.me/Maxpoint_Lifafa_bot" target="_blank" class="btn" style="display:inline-block;text-decoration:none">Open MAXPOINT Bot</a>
+  <p class="muted small">Support owner ID: 6743693592</p>
+ </div>
 </div>
 
 </main>
 </div>
 </section>
 
+<!-- ADMIN LOGIN: open website with #admin -->
+<section id="adminLoginView" class="hidden">
+ <div class="card auth">
+  <h1>Admin Login</h1>
+  <p class="muted">MAXPOINT Administrator Access</p>
+  <label>Admin ID</label>
+  <input id="adminId" value="6743693592">
+  <label>Admin Password</label>
+  <input id="adminPassword" type="password" placeholder="Admin password">
+  <button class="btn" onclick="adminLogin()">Secure Admin Login</button>
+  <button class="link" onclick="backToLogin()">Back to User Login</button>
+ </div>
+</section>
+
 <!-- ADMIN PANEL -->
-
 <section id="adminView" class="hidden">
+ <div class="card">
+  <div class="section-head">
+   <div><strong>MAXPOINT ADMIN CONSOLE</strong><p class="small muted">Administrator Control Panel</p></div>
+   <button class="btn secondary" onclick="logout()">Logout</button>
+  </div>
+ </div>
 
-<div class="admin-banner">
-<div class="admin-heading">
-<div>
-<strong>MAXPOINT ADMIN CONSOLE</strong>
-<p class="small">Administrator Control Panel</p>
-</div>
-<button class="btn secondary" onclick="logout()">Logout</button>
-</div>
-</div>
+ <div class="layout">
+  <aside class="card sidebar">
+   <div class="brand">MAX<span>POINT</span></div>
+   <nav class="nav" id="adminNav">
+    <button class="active" onclick="adminPage('adashboard',this);loadAdminDashboard()">▦ Dashboard</button>
+    <button onclick="adminPage('users',this)">♙ Users</button>
+    <button onclick="adminPage('alifafa',this)">✉ Create Lifafa</button>
+    <button onclick="adminPage('gifts',this)">🎟 Gift Codes</button>
+    <button onclick="adminPage('withdrawals',this);loadWithdrawals()">💸 Withdrawals</button>
+    <button onclick="adminPage('settings',this);loadSettings()">⚙ Settings</button>
+    <button onclick="adminPage('logs',this);loadLogs()">◷ Activity Logs</button>
+   </nav>
+  </aside>
 
-<div class="layout">
+  <main>
 
-<aside class="card sidebar">
-<div class="brand">MAX<span>POINT</span></div>
+   <div id="adashboard" class="adminPage">
+    <h1>Admin Dashboard</h1>
+    <div class="grid" id="adminStats">
+     <div class="card stat">Registered Users<strong>—</strong></div>
+     <div class="card stat">Active Users<strong>—</strong></div>
+     <div class="card stat">Pending Withdrawals<strong>—</strong></div>
+    </div>
+   </div>
 
-<nav class="nav" id="adminNav">
-<button class="active" onclick="adminPage('adashboard',this)">▦ Dashboard</button>
-<button onclick="adminPage('users',this)">♙ Users</button>
-<button onclick="adminPage('alifafa',this)">✉ Lifafa</button>
-<button onclick="adminPage('gifts',this)">🎟 Gift Codes</button>
-<button onclick="adminPage('withdrawals',this)">💸 Withdrawals</button>
-<button onclick="adminPage('settings',this)">⚙ Settings</button>
-<button onclick="adminPage('logs',this)">◷ Activity Logs</button>
-</nav>
-</aside>
+   <div id="users" class="adminPage hidden">
+    <h1>User Management</h1>
+    <div class="card">
+     <label>Search User</label>
+     <input id="userSearch" placeholder="Telegram ID, mobile or name">
+     <button class="btn" onclick="searchUsers()">Search</button>
+     <div id="userResults" class="table-wrap" style="margin-top:15px"></div>
 
-<main>
+     <div id="userActions" class="hidden">
+      <hr style="border-color:#243752">
+      <h2>Selected User</h2>
+      <input id="selectedUserId" type="hidden">
+      <label>Balance Amount</label>
+      <input id="balanceAmount" type="number">
+      <label>Action</label>
+      <select id="balanceAction"><option value="add">Add</option><option value="deduct">Deduct</option></select>
+      <label>Reason</label>
+      <input id="balanceReason" placeholder="Reason">
+      <button class="btn" onclick="adjustBalance()">Update Balance</button>
+      <br><br>
+      <label>Status Change Reason</label>
+      <input id="statusReason" placeholder="Reason">
+      <button class="btn danger" onclick="changeUserStatus('blocked')">Block User</button>
+      <button class="btn secondary" onclick="changeUserStatus('active')">Unblock User</button>
+     </div>
+    </div>
+   </div>
 
-<div id="adashboard" class="adminPage">
-<h1>Admin Dashboard</h1>
-<div class="grid">
+   <div id="alifafa" class="adminPage hidden">
+    <h1>Create Lifafa</h1>
+    <div class="card">
+     <label>Campaign Title</label>
+     <input id="lifeTitle" placeholder="Campaign title">
+     <label>Minimum Reward</label>
+     <input id="lifeMin" type="number" value="10">
+     <label>Maximum Reward</label>
+     <input id="lifeMax" type="number" value="35">
+     <label>Claim Limit</label>
+     <input id="lifeLimit" type="number">
+     <label>Expiry Date (optional)</label>
+     <input id="lifeExpiry" type="datetime-local">
+     <button class="btn" onclick="createLifafa()">Create Campaign</button>
+    </div>
+   </div>
 
-<div class="card stat">
-<span class="muted">Registered Users</span>
-<strong>—</strong>
-</div>
+   <div id="gifts" class="adminPage hidden">
+    <h1>Create Gift Code</h1>
+    <div class="card">
+     <label>Gift Code</label>
+     <input id="newGiftCode" placeholder="MAXPOINT2026">
+     <label>Reward Amount</label>
+     <input id="newGiftReward" type="number">
+     <label>Maximum Uses</label>
+     <input id="newGiftUses" type="number">
+     <label>Expiry Date (optional)</label>
+     <input id="giftExpiry" type="datetime-local">
+     <button class="btn" onclick="createGift()">Create Gift Code</button>
+    </div>
+   </div>
 
-<div class="card stat">
-<span class="muted">Active Users</span>
-<strong>—</strong>
-</div>
+   <div id="withdrawals" class="adminPage hidden">
+    <h1>Withdrawal Requests</h1>
+    <label>Filter Status</label>
+    <select id="withdrawFilter" onchange="loadWithdrawals()">
+     <option value="">All</option>
+     <option value="pending">Pending</option>
+     <option value="approved">Approved</option>
+     <option value="processing">Processing</option>
+     <option value="completed">Completed</option>
+     <option value="rejected">Rejected</option>
+    </select>
+    <div class="card table-wrap" id="adminWithdrawalRows">Loading…</div>
+   </div>
 
-<div class="card stat">
-<span class="muted">Lifafa Claims</span>
-<strong>—</strong>
-</div>
+   <div id="settings" class="adminPage hidden">
+    <h1>Platform Settings</h1>
+    <div class="card">
+     <label>Minimum Withdrawal</label>
+     <input id="settingMin" type="number" value="65">
+     <label>Withdrawal Fee</label>
+     <input id="settingFee" type="number" value="1">
+     <button class="btn" onclick="saveSettings()">Save Settings</button>
+    </div>
+   </div>
 
-<div class="card stat">
-<span class="muted">Rewards Distributed</span>
-<strong>—</strong>
-</div>
+   <div id="logs" class="adminPage hidden">
+    <h1>Activity Logs</h1>
+    <div class="card table-wrap" id="logRows">Loading…</div>
+   </div>
 
-<div class="card stat">
-<span class="muted">Pending Withdrawals</span>
-<strong>—</strong>
-</div>
-
-<div class="card stat">
-<span class="muted">Completed Withdrawals</span>
-<strong>—</strong>
-</div>
-
-</div>
-</div>
-
-<div id="users" class="adminPage hidden">
-<h1>User Management</h1>
-<div class="card">
-
-<label>Search by Telegram ID / Mobile / Name</label>
-<input placeholder="Search user">
-
-<button class="btn" onclick="backendRequired()">Search Users</button>
-
-<div class="table-wrap" style="margin-top:20px">
-<table>
-<tr>
-<th>User</th>
-<th>Telegram ID</th>
-<th>Mobile</th>
-<th>Balance</th>
-<th>Status</th>
-<th>Action</th>
-</tr>
-<tr>
-<td colspan="6" class="empty">User records will load from D1.</td>
-</tr>
-</table>
-</div>
-
-<p class="muted small">
-Block/unblock users, add/deduct balance with reason,
-and view user transaction history.
-</p>
-</div>
-</div>
-
-<div id="alifafa" class="adminPage hidden">
-<h1>Lifafa Management</h1>
-<div class="card">
-
-<label>Campaign Title</label>
-<input placeholder="Lifafa campaign">
-
-<label>Minimum Reward</label>
-<input type="number" value="10">
-
-<label>Maximum Reward</label>
-<input type="number" value="35">
-
-<label>Claim Limit</label>
-<input type="number" placeholder="Maximum claims">
-
-<label>Expiry Date</label>
-<input type="datetime-local">
-
-<button class="btn" onclick="backendRequired()">Create Lifafa</button>
-</div>
-</div>
-
-<div id="gifts" class="adminPage hidden">
-<h1>Gift Code Management</h1>
-<div class="card">
-
-<label>Gift Code</label>
-<input placeholder="MAXPOINT2026">
-
-<label>Reward Amount</label>
-<input type="number">
-
-<label>Redemption Limit</label>
-<input type="number">
-
-<label>Expiry Date</label>
-<input type="datetime-local">
-
-<button class="btn" onclick="backendRequired()">Create Gift Code</button>
-</div>
-</div>
-
-<div id="withdrawals" class="adminPage hidden">
-<h1>Withdrawal Management</h1>
-<div class="card">
-
-<label>Filter Status</label>
-<select>
-<option>All</option>
-<option>Pending</option>
-<option>Approved</option>
-<option>Processing</option>
-<option>Completed</option>
-<option>Rejected</option>
-</select>
-
-<div class="table-wrap">
-<table>
-<tr>
-<th>Request ID</th>
-<th>User</th>
-<th>Amount</th>
-<th>Fee</th>
-<th>Status</th>
-<th>Action</th>
-</tr>
-<tr>
-<td colspan="6" class="empty">Withdrawal requests will load from D1.</td>
-</tr>
-</table>
-</div>
-
-<p class="muted small">
-Pending → Approved → Processing → Completed.
-Rejected requests must refund the wallet exactly once.
-</p>
-</div>
-</div>
-
-<div id="settings" class="adminPage hidden">
-<h1>Platform Settings</h1>
-<div class="card">
-
-<label>Minimum Withdrawal</label>
-<input type="number" value="65">
-
-<label>Withdrawal Fee</label>
-<input type="number" value="1">
-
-<label>Channel Username</label>
-<input value="@ABMloots">
-
-<label>Membership Verification</label>
-<select>
-<option>Enabled</option>
-<option>Disabled</option>
-</select>
-
-<button class="btn" onclick="backendRequired()">Save Settings</button>
-</div>
-</div>
-
-<div id="logs" class="adminPage hidden">
-<h1>Admin Activity Logs</h1>
-<div class="card">
-<div class="empty">Audit logs will appear here after backend connection.</div>
-</div>
-</div>
-
-</main>
-</div>
+  </main>
+ </div>
 </section>
 
 </div>
 
 <script>
+/* MAXPOINT API CONNECTION */
+const API_BASE="https://mute-frost-5ademaxpoint.abhishekminde6308.workers.dev";
+const BOT_URL="https://t.me/Maxpoint_Lifafa_bot";
+const ADMIN_ID="6743693592";
+
+let token=localStorage.getItem("maxpoint_token")||"";
+let adminToken=localStorage.getItem("maxpoint_admin_token")||"";
+let settings={minimum_withdrawal:65,withdrawal_fee:1};
+
+function $(id){return document.getElementById(id)}
+function money(v){return "₹"+Number(v||0).toFixed(2)}
+function showMsg(text,type="info"){
+ $("globalMsg").innerHTML='<div class="status '+type+'">'+escapeHTML(text)+'</div>';
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function mobileValid(v){return /^[6-9]\d{9}$/.test(String(v||"").trim())}
+
+async function api(path,method="GET",body=null,admin=false,publicCall=false){
+ const headers={"Content-Type":"application/json"};
+ const activeToken=admin?adminToken:token;
+ if(!publicCall&&activeToken)headers.Authorization="Bearer "+activeToken;
+
+ const response=await fetch(API_BASE+path,{
+  method,headers,
+  body:body?JSON.stringify(body):undefined
+ });
+
+ let data={};
+ try{data=await response.json()}catch(e){}
+
+ if(!response.ok||data.success===false){
+  throw new Error(data.error||data.message||"Server request failed ("+response.status+")");
+ }
+ return data;
+}
+
+function showOnly(id){
+ ["authView","userView","adminLoginView","adminView"].forEach(x=>$(x).classList.add("hidden"));
+ $(id).classList.remove("hidden");
+}
 function showAuth(id){
-['loginForm','registerForm','forgotForm'].forEach(function(x){
-document.getElementById(x).classList.toggle('hidden',x!==id);
-});
-}
-
-function openAdminLogin(){
-document.getElementById('authView').classList.add('hidden');
-document.getElementById('userView').classList.add('hidden');
-document.getElementById('adminView').classList.add('hidden');
-document.getElementById('adminLoginView').classList.remove('hidden');
-}
-
-function backToUserLogin(){
-document.getElementById('adminLoginView').classList.add('hidden');
-document.getElementById('authView').classList.remove('hidden');
-showAuth('loginForm');
-}
-
-function userLogin(){
-alert('User login requires Cloudflare Worker backend connection.');
-}
-
-function registerAccount(){
-alert('Registration and Telegram OTP require backend connection.');
-}
-
-function forgotPassword(){
-alert('Password reset requires backend connection.');
-}
-
-function adminLogin(){
-alert('Admin authentication is not connected yet. Cloudflare Worker API is required before admin access can be enabled.');
-}
-
-function backendRequired(){
-alert('This feature requires the MAXPOINT Cloudflare Worker and D1 database connection.');
+ ["loginForm","registerForm","forgotForm"].forEach(x=>$(x).classList.add("hidden"));
+ if($(id))$(id).classList.remove("hidden");
 }
 
 function userPage(id,button){
-document.querySelectorAll('.userPage').forEach(function(x){
-x.classList.add('hidden');
-});
-document.getElementById(id).classList.remove('hidden');
-
-document.querySelectorAll('#userNav button').forEach(function(x){
-x.classList.remove('active');
-});
-if(button)button.classList.add('active');
+ document.querySelectorAll(".userPage").forEach(x=>x.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ document.querySelectorAll("#userNav button").forEach(x=>x.classList.remove("active"));
+ if(button)button.classList.add("active");
 }
-
 function adminPage(id,button){
-document.querySelectorAll('.adminPage').forEach(function(x){
-x.classList.add('hidden');
-});
-document.getElementById(id).classList.remove('hidden');
-
-document.querySelectorAll('#adminNav button').forEach(function(x){
-x.classList.remove('active');
-});
-if(button)button.classList.add('active');
+ document.querySelectorAll(".adminPage").forEach(x=>x.classList.add("hidden"));
+ $(id).classList.remove("hidden");
+ document.querySelectorAll("#adminNav button").forEach(x=>x.classList.remove("active"));
+ if(button)button.classList.add("active");
 }
 
-function logout(){
-document.getElementById('userView').classList.add('hidden');
-document.getElementById('adminView').classList.add('hidden');
-document.getElementById('adminLoginView').classList.add('hidden');
-document.getElementById('authView').classList.remove('hidden');
-showAuth('loginForm');
-}
-</script>
+/* USER LOGIN */
+async function userLogin(){
+ const mobile=$("loginMobile").value.trim();
+ const password=$("loginPassword").value;
+ if(!mobileValid(mobile)||!password)return showMsg("Enter a valid mobile number and password.","error");
 
-</body>
-</html>
+ try{
+  const d=await api("/auth/login","POST",{mobile,password},false,true);
+  token=d.token||d.data?.token||"";
+  if(!token)throw new Error("Login response did not return a session token.");
+  localStorage.setItem("maxpoint_token",token);
+  showOnly("userView");
+  await loadProfile();
+  showMsg("Welcome to MAXPOINT.","success");
+ }catch(e){showMsg(e.message,"error")}
+}
+
+/* REGISTRATION OTP */
+async function startRegistration(){
+ const mobile=$("regMobile").value.trim();
+ if(!mobileValid(mobile))return showMsg("Enter a valid 10-digit mobile number.","error");
+
+ try{
+  const d=await api("/auth/otp/start","POST",{mobile,purpose:"register"},false,true);
+  $("regStep2").classList.remove("hidden");
+  $("regBotLink").href=d.bot_url||d.telegram_url||BOT_URL;
+  showMsg(d.message||"OTP request started. Open the Telegram bot.","success");
+ }catch(e){showMsg(e.message,"error")}
+}
+
+async function completeRegistration(){
+ const mobile=$("regMobile").value.trim();
+ const otp=$("regOtp").value.trim();
+ const name=$("regName").value.trim();
+ const password=$("regPassword").value;
+
+ if(!otp||!name||password.length<8)return showMsg("Enter OTP, name and a password of at least 8 characters.","error");
+
+ try{
+  const d=await api("/auth/register/complete","POST",{mobile,otp,name,password},false,true);
+  showMsg(d.message||"Registration complete. Please login.","success");
+  showAuth("loginForm");
+  $("loginMobile").value=mobile;
+ }catch(e){showMsg(e.message,"error")}
+}
+
+/* FORGOT PASSWORD */
+async function startForgot(){
+ const mobile=$("forgotMobile").value.trim();
+ if(!mobileValid(mobile))return showMsg("Enter your registered mobile number.","error");
+
+ try{
+  const d=await api("/auth/forgot/start","POST",{mobile},false,true);
+  $("forgotStep2").classList.remove("hidden");
+  $("forgotBotLink").href=d.bot_url||d.telegram_url||BOT_URL;
+  showMsg(d.message||"Reset OTP requested. Open Telegram bot.","success");
+ }catch(e){showMsg(e.message,"error")}
+}
+
+async function completeForgot(){
+ const mobile=$("forgotMobile").value.trim();
+ const otp=$("forgotOtp").value.trim();
+ const password=$("newPassword").value;
+
+ if(!otp||password.length<8)return showMsg("Enter OTP and a password of at least 8 characters.","error");
+
+ try{
+  const d=await api("/auth/forgot/complete","POST",{mobile,otp,password},false,true);
+  showMsg(d.message||"Password updated. Login now.","success");
+  showAuth("loginForm");
+ }catch(e){showMsg(e.message,"error")}
+}
+
+/* PROFILE */
+async function loadProfile(){
+ try{
+  const d=await api("/auth/profile");
+  const u=d.user||d.data?.user||d.data||d;
+  const balance=u.balance??u.wallet_balance??0;
+
+  $("walletBalance").textContent=money(balance);
+  $("profileBalance").textContent=money(balance);
+  $("profileName").textContent=u.name||u.full_name||"MAXPOINT Member";
+  $("profileTelegram").textContent=u.telegram_id||"—";
+  $("profileMobile").textContent=u.mobile||u.mobile_number||"—";
+  $("profileStatus").textContent=u.status||"Active";
+  $("welcomeName").textContent="Welcome, "+(u.name||"MAXPOINT Member");
+ }catch(e){
+  if(e.message.toLowerCase().includes("unauthorized"))logout();
+  else showMsg(e.message,"error");
+ }
+}
+
+/* DAILY BONUS */
+async function loadDaily(){
+ try{
+  const d=await api("/user/daily/status");
+  const s=d.status||d.data||d;
+  const claimed=s.claimed_today||s.claimed;
+  $("dailyInfo").textContent=claimed?"You have already claimed today's bonus.":"Your daily bonus is available.";
+ }catch(e){$("dailyInfo").textContent=e.message}
+}
+
+async function claimDaily(){
+ try{
+  const d=await api("/user/daily/claim","POST",{});
+  showMsg(d.message||("Daily bonus credited: "+money(d.reward||d.amount)),"success");
+  await loadProfile();await loadDaily();
+ }catch(e){showMsg(e.message,"error")}
+}
+
+/* LIFAFA */
+async function loadLifafa(){
+ $("lifafaList").textContent="Loading campaigns…";
+ try{
+  const d=await api("/user/lifafa");
+  const items=d.campaigns||d.data?.campaigns||d.data||[];
+  if(!Array.isArray(items)||!items.length){
+   $("lifafaList").innerHTML='<div class="empty">No active Lifafa campaigns right now.</div>';
+   return;
+  }
+
+  $("lifafaList").innerHTML=items.map(x=>`
+   <div class="card">
+    <div class="section-head">
+     <h2>${escapeHTML(x.title||"MAXPOINT Lifafa")}</h2>
+     <span class="tag">Active</span>
+    </div>
+    <p class="muted small">Reward: ${money(x.reward_min)} – ${money(x.reward_max)}</p>
+    <button class="btn" onclick="claimLifafa('${escapeHTML(x.id||x.campaign_id)}')">Open Lifafa</button>
+   </div>
+  `).join("");
+ }catch(e){$("lifafaList").textContent=e.message}
+}
+
+async function claimLifafa(id){
+ try{
+  const d=await api("/user/lifafa/claim","POST",{campaign_id:id});
+  showMsg(d.message||("Lifafa reward: "+money(d.reward||d.amount)),"success");
+  await loadProfile();await loadLifafa();
+ }catch(e){showMsg(e.message,"error")}
+}
+
+/* GIFT CODE */
+async function redeemGift(){
+ const code=$("giftCode").value.trim().toUpperCase();
+ if(!code)return showMsg("Enter a gift code.","error");
+
+ try{
+  const d=await api("/user/gift/redeem","POST",{code});
+  showMsg(d.message||("Gift code redeemed: "+money(d.reward||d.amount)),"success");
+  $("giftCode").value="";
+  await loadProfile();
+ }catch(e){showMsg(e.message,"error")}
+}
+
+/* PAYOUT DETAILS */
+function togglePayout(){
+ const bank=$("payoutType").value==="bank";
+ $("bankFields").classList.toggle("hidden",!bank);
+ $("upiFields").classList.toggle("hidden",bank);
+}
+
+async function loadPayout(){
+ try{
+  const d=await api("/user/payout");
+  const p=d.payout||d.data?.payout||d.data||{};
+  if(p.method_type==="bank"){
+   $("payoutType").value="bank";togglePayout();
+   $("bankName").value=p.account_holder||"";
+   $("bankAccount").value=p.account_number||"";
+   $("bankIfsc").value=p.ifsc||"";
+  }else if(p.upi_id){
+   $("payoutType").value="upi";togglePayout();
+   $("upiId").value=p.upi_id;
+  }
+ }catch(e){}
+}
+
+async function savePayout(){
+ const method_type=$("payoutType").value;
+ let body={method_type};
+
+ if(method_type==="upi"){
+  body.upi_id=$("upiId").value.trim();
+  if(!body.upi_id)return showMsg("Enter your UPI ID.","error");
+ }else{
+  body.account_holder=$("bankName").value.trim();
+  body.account_number=$("bankAccount").value.trim();
+  body.ifsc=$("bankIfsc").value.trim();
+  if(!body.account_holder||!body.account_number||!body.ifsc)
+   return showMsg("Complete all bank details.","error");
+ }
+
+ try{
+  const d=await api("/user/payout/save","POST",body);
+  showMsg(d.message||"Payout details saved.","success");
+ }catch(e){showMsg(e.message,"error")}
+}
+
+/* WITHDRAWAL */
+async function submitWithdrawal(){
+ const amount=Number($("withdrawAmount").value);
+ const min=Number(settings.minimum_withdrawal||65);
+
+ if(!Number.isFinite(amount)||amount<min)
+  return showMsg("Minimum withdrawal is "+money(min)+".","error");
+
+ try{
+  const d=await api("/user/withdraw","POST",{
+   amount,
+   method_type:$("payoutType").value
+  });
+  showMsg(d.message||"Withdrawal request submitted.","success");
+  $("withdrawAmount").value="";
+  await loadProfile();
+  await loadHistory();
+ }catch(e){showMsg(e.message,"error")}
+}
+
+/* USER HISTORY */
+async function loadHistory(){
+ try{
+  const d=await api("/user/history");
+  const items=d.transactions||d.data?.transactions||d.data||[];
+
+  $("historyRows").innerHTML=Array.isArray(items)&&items.length
+   ?items.map(x=>`<tr>
+     <td>${escapeHTML(x.created_at||x.date||"—")}</td>
+     <td>${escapeHTML(x.description||x.type||"Transaction")}</td>
+     <td>${escapeHTML(x.transaction_type||x.type||"—")}</td>
+     <td>${money(x.amount)}</td>
+     <td>${escapeHTML(x.status||"—")}</td>
+    </tr>`).join("")
+   :'<tr><td colspan="5" class="empty">No transactions found.</td></tr>';
+ }catch(e){
+  $("historyRows").innerHTML='<tr><td colspan="5" class="empty">'+escapeHTML(e.message)+'</td></tr>';
+ }
+
+ try{
+  const d=await api("/user/withdrawals");
+  const items=d.withdrawals||d.data?.withdrawals||d.data||[];
+  $("withdrawRows").innerHTML=Array.isArray(items)&&items.length
+   ?items.map(x=>`<div class="profile-line">
+      <span>${escapeHTML(x.id||x.withdrawal_id||"Request")}</span>
+      <strong>${money(x.amount)} · ${escapeHTML(x.status||"Pending")}</strong>
+     </div>`).join("")
+   :'No withdrawal requests found.';
+ }catch(e){$("withdrawRows").textContent=e.message}
+}
+
+/* ADMIN */
+function openAdmin(){
+ showOnly("adminLoginView");
+}
+function backToLogin(){showOnly("authView");showAuth("loginForm")}
+
+async function adminLogin(){
+ const id=$("adminId").value.trim();
+ const password=$("adminPassword").value;
+ if(id!==ADMIN_ID||!password)return showMsg("Invalid admin details.","error");
+
+ try{
+  const d=await api("/admin/login","POST",{admin_id:id,password},false,true);
+  adminToken=d.token||d.data?.token||"";
+  if(!adminToken)throw new Error("Admin token was not returned by the server.");
+  localStorage.setItem("maxpoint_admin_token",adminToken);
+  showOnly("adminView");
+  await loadAdminDashboard();
+  showMsg("Admin login successful.","success");
+ }catch(e){showMsg(e.message,"error")}
+}
+
+async function loadAdminDashboard(){
+ try{
+  const d=await api("/admin/dashboard","GET",null,true);
+  const x=d.dashboard||d.data||d;
+  const entries=[
+   ["Registered Users",x.total_users??x.users],
+   ["Active Users",x.active_users],
+   ["Pending Withdrawals",x.pending_withdrawals],
+   ["Completed Withdrawals",x.completed_withdrawals],
+   ["Lifafa Claims",x.lifafa_claims],
+   ["Total Distributed",money(x.total_distributed)]
+  ];
+  $("adminStats").innerHTML=entries.map(a=>`
+   <div class="card stat"><span class="muted small">${escapeHTML(a[0])}</span><strong>${escapeHTML(a[1]??"—")}</strong></div>
+  `).join("");
+ }catch(e){showMsg(e.message,"error")}
+}
+
+async function searchUsers(){
+ const q=$("userSearch").value.trim();
+ try{
+  const d=await api("/admin/users?q="+encodeURIComponent(q),"GET",null,true);
+  const users=d.users||d.data?.users||d.data||[];
+  if(!Array.isArray(users)||!users.length){
+   $("userResults").innerHTML='<div class="empty">No users found.</div>';return;
+  }
+  $("userResults").innerHTML=`<table><tr><th>Name</th><th>Telegram ID</th><th>Mobile</th><th>Balance</th><th>Status</th><th>Select</th></tr>`+
+   users.map(u=>`<tr>
+    <td>${escapeHTML(u.name||"—")}</td>
+    <td>${escapeHTML(u.telegram_id||u.id||"—")}</td>
+    <td>${escapeHTML(u.mobile||"—")}</td>
+    <td>${money(u.balance)}</td>
+    <td>${escapeHTML(u.status||"—")}</td>
+    <td><button class="btn secondary" onclick="selectUser('${escapeHTML(u.id||u.telegram_id)}')">Select</button></td>
+   </tr>`).join("")+"</table>";
+ }catch(e){showMsg(e.message,"error")}
+}
+
+function selectUser(id){
+ $("selectedUserId").value=id;
+ $("userActions").classList.remove("hidden");
+}
+
+async function adjustBalance(){
+ const body={
+  user_id:$("selectedUserId").value,
+  amount:Number($("balanceAmount").value),
+  action:$("balanceAction").value,
+  reason:$("balanceReason").value.trim()
+ };
+ if(!body.user_id||!body.amount||!body.reason)return showMsg("Enter amount and reason.","error");
+ try{
+  const d=await api("/admin/user/balance","POST",body,true);
+  showMsg(d.message||"Balance updated.","success");
+  await searchUsers();
+ }catch(e){showMsg(e.message,"error")}
+}
+
+async function changeUserStatus(status){
+ const body={
+  user_id:$("selectedUserId").value,
+  status,
+  reason:$("statusReason").value.trim()
+ };
+ if(!body.user_id||!body.reason)return showMsg("Enter a reason.","error");
+ try{
+  const d=await api("/admin/user/status","POST",body,true);
+  showMsg(d.message||"User status updated.","success");
+  await searchUsers();
+ }catch(e){showMsg(e.message,"error")}
+}
+
+async function createLifafa(){
+ const min=Number($("lifeMin").value),max=Number($("lifeMax").value),limit=Number($("lifeLimit").value);
+ if(!$("lifeTitle").value.trim()||min<=0||max<min||limit<=0)
+  return showMsg("Enter valid campaign details.","error");
+
+ const body={
+  title:$("lifeTitle").value.trim(),
+  reward_min:min,
+  reward_max:max,
+  claim_limit:limit,
+  expires_at:$("lifeExpiry").value||null
+ };
+ try{
+  const d=await api("/admin/lifafa/create","POST",body,true);
+  showMsg(d.message||"Lifafa campaign created.","success");
+ }catch(e){showMsg(e.message,"error")}
+}
+
+async function createGift(){
+ const code=$("newGiftCode").value.trim().toUpperCase();
+ const reward=Number($("newGiftReward").value);
+ const max_uses=Number($("newGiftUses").value
